@@ -146,7 +146,7 @@ export const projects: Project[] = [
     tags: ['Embedded & IoT', 'AI / ML', 'Software'],
     tech: ['Python', 'YOLOv8', 'CVAT', 'OpenCV', 'EasyOCR', 'FastAPI', 'WebSocket', 'React 19', 'Express.js', 'PostgreSQL', 'MQTT', 'Node-RED', 'ESP32-P4'],
     featured: true,
-    thumb: '/media/pinyabangan-dashboard-framed.jpg', // square framed copy so the wide screenshot fits every frame uncropped
+    thumb: '/media/pinyabangan-station-framed.jpg', // square framed copy so the wide screenshot fits every frame uncropped
     video: '/media/pinyabangan-demo.mp4',
     links: { github: 'https://github.com/DaRealDB/Pineapple-hub-web' },
     problem:
@@ -167,8 +167,8 @@ export const projects: Project[] = [
       { value: 314, label: 'Hand-annotated images' },
     ],
     gallery: [
-      { src: '/media/pineapple-hub-dashboard.png', alt: 'Live Grading: camera feed, OCR results, crate log and current crate weight' },
       { src: '/media/pinyabangan-station.jpg', alt: 'Weighing station: controller box with LCD and keypad next to the live dashboard' },
+      { src: '/media/pineapple-hub-dashboard.png', alt: 'Live Grading: camera feed, OCR results, crate log and current crate weight' },
       { src: '/media/pinyabangan-ops-log.png', alt: 'Operations Log: every weighing with batch ID, grade, OCR confidence and trigger' },
       { src: '/media/pinyabangan-devices.png', alt: 'Device Management: ESP32 scales with status, signal strength and reboot control' },
       { src: '/media/pinyabangan-reports.png', alt: 'Reports: daily audit summary, grade quality export and downtime log' },
