@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --color-paper: #f1eee7;
+  --color-ink: #111111;
+  --color-muted: #6b6860;
+  --color-signal: #ff4f1f;
+  --color-board: #0e1411;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Page colours are variables so a hardware section can flip the whole page to "board". */
+:root {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-muted);
+  --rule: rgb(17 17 17 / 0.16);
+  color-scheme: light;
+}
+:root.is-board {
+  --bg: var(--color-board);
+  --fg: #ece9e1;
+  --fg-muted: #9ea39c; /* 6.9:1 on board */
+  --rule: rgb(236 233 225 / 0.16);
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.6s var(--ease-out-expo), color 0.6s var(--ease-out-expo);
+  -webkit-font-smoothing: antialiased;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { font-family: var(--font-sans); overflow-x: clip; }
+
+/* Film grain over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--color-signal); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+  }
+  .display { font-family: var(--font-display); font-weight: 400; line-height: 0.92; letter-spacing: -0.02em; }
+  .display em { font-style: italic; }
+  .rule { border-color: var(--rule); }
+  .muted { color: var(--fg-muted); }
+  .link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease-out-expo); }
+  .link:hover { background-size: 100% 1px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--fg); padding: 0.85rem 1.3rem;
+    font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    transition: background-color 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+  }
+  .btn:hover { background: var(--fg); color: var(--bg); }
+  .btn-signal { background: var(--color-signal); border-color: var(--color-signal); color: #111; }
+  .btn-signal:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .tag { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 0.2rem 0.5rem; }
+}
+
+/* Page transition: the clicked card's image grows into the case-study hero; the rest wipes with paper. */
+::view-transition-group(*) { animation-duration: 1.2s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-old(root) { animation: 0.6s cubic-bezier(0.65, 0, 0.35, 1) both vt-out; }
+::view-transition-new(root) { animation: 1.2s cubic-bezier(0.65, 0, 0.35, 1) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
